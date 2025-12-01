@@ -4,6 +4,7 @@ import { TaskInput, TaskList } from './components';
 import { useTaskStorage } from './hooks/useTaskStorage';
 
 export default function App() {
+
   const { tasks, addTask, toggleTask } = useTaskStorage();
 
   return (
