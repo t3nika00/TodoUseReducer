@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, TextInput, Text, StyleSheet } from 'react-native';
 
-interface TaskInputProps {
+type TaskInputProps = {
     onAddTask: (text: string) => void;
     placeholder?: string;
 }
@@ -27,7 +27,7 @@ export const TaskInput: React.FC<TaskInputProps> = ({
                 placeholder="Enter task"
                 onSubmitEditing={handleAddTask}
             />
-            <Text onPress={handleAddTask} style={styles.saveText}>Save</Text>
+            <Text onPress={handleAddTask} style={styles.saveText}>Add</Text>
         </View>
     )
 }

@@ -1,21 +1,24 @@
 import React from 'react';
 import { FlatList, Text, StyleSheet } from 'react-native';
-import { Task } from '../hooks/useTaskStorage';
+import { Task } from '../hooks/useTodos';
 import { TaskItem } from './TaskItem';
 
-interface TaskListProps {
+type TaskListProps = {
     tasks: Task[];
     onToggleTask: (id: string) => void;
+    onRemoveTask: (id: string) => void;
 }
 
 export const TaskList: React.FC<TaskListProps> = ({
     tasks,
-    onToggleTask
+    onToggleTask,
+    onRemoveTask
 }) => {
     const renderTask = ({ item }: { item: Task }) => (
         <TaskItem
             task={item}
             onToggle={onToggleTask}
+            onRemove={onRemoveTask}
         />
     );
 

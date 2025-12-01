@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { TaskInput, TaskList } from './components';
-import { useTaskStorage } from './hooks/useTaskStorage';
+import { useTodos } from './hooks/useTodos';
 
 export default function App() {
 
-  const { tasks, addTask, toggleTask } = useTaskStorage();
+  const { tasks, addTask, toggleTask, removeTask } = useTodos();
 
   return (
     <View style={styles.container}>
@@ -14,6 +14,7 @@ export default function App() {
       <TaskList
         tasks={tasks}
         onToggleTask={toggleTask}
+        onRemoveTask={removeTask}
       />
     </View>
   );
